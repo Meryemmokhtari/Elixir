@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pinkish - Welcome Back</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "inverse-primary": "#ffb2bd",
+                            "on-tertiary-fixed-variant": "#6b3741",
+                            "on-primary": "#ffffff",
+                            "error": "#ba1a1a",
+                            "surface-container": "#eeeeee",
+                            "tertiary": "#864e58",
+                            "inverse-on-surface": "#f1f1f1",
+                            "primary-container": "#d43d63",
+                            "on-tertiary-container": "#130003",
+                            "inverse-surface": "#2f3131",
+                            "on-error": "#ffffff",
+                            "on-surface": "#1a1c1c",
+                            "surface-bright": "#f9f9f9",
+                            "outline": "#8c7073",
+                            "surface-container-low": "#f3f3f3",
+                            "on-tertiary-fixed": "#360d17",
+                            "surface-container-lowest": "#ffffff",
+                            "on-secondary-fixed-variant": "#4f4446",
+                            "surface-container-high": "#e8e8e8",
+                            "surface-variant": "#e2e2e2",
+                            "primary-fixed-dim": "#ffb2bd",
+                            "secondary-fixed-dim": "#d2c3c5",
+                            "on-secondary-container": "#6e6163",
+                            "surface": "#f9f9f9",
+                            "secondary-container": "#efdee0",
+                            "on-primary-fixed": "#400013",
+                            "secondary-fixed": "#efdee0",
+                            "on-surface-variant": "#594144",
+                            "on-tertiary": "#ffffff",
+                            "surface-tint": "#b3224c",
+                            "on-secondary-fixed": "#22191b",
+                            "error-container": "#ffdad6",
+                            "on-primary-container": "#ffffff",
+                            "secondary": "#675b5d",
+                            "tertiary-fixed": "#ffd9de",
+                            "background": "#f9f9f9",
+                            "primary": "#b2224c",
+                            "outline-variant": "#e0bec2",
+                            "on-secondary": "#ffffff",
+                            "tertiary-container": "#a26670",
+                            "surface-container-highest": "#e2e2e2",
+                            "primary-fixed": "#ffd9dd",
+                            "on-background": "#1a1c1c",
+                            "on-error-container": "#93000a",
+                            "on-primary-fixed-variant": "#900036",
+                            "tertiary-fixed-dim": "#fbb3bf",
+                            "surface-dim": "#dadada"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "margin-desktop": "64px",
+                            "margin-mobile": "16px",
+                            "container-max": "1280px",
+                            "base": "8px",
+                            "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                            "headline-md": ["Manrope", "sans-serif"],
+                            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                            "display-lg": ["Manrope", "sans-serif"],
+                            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                            "label-sm": ["JetBrains Mono", "monospace"],
+                            "headline-lg-mobile": ["Manrope", "sans-serif"],
+                            "headline-lg": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                            "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                            "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                            "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center p-margin-mobile selection:bg-primary-container selection:text-on-primary-container relative antialiased">
+<!-- Ambient Background Glow for depth -->
+<div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden">
+<div class="w-[80vw] h-[80vw] max-w-[600px] max-h-[600px] bg-secondary-container/20 rounded-full blur-[100px]"></div>
+</div>
+<!-- Brand Anchor -->
+<div class="mb-8 z-10">
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">PINKISH</h2>
+</div>
+<!-- Login Card -->
+<main class="w-full max-w-[420px] bg-surface-container-lowest rounded-xl border border-secondary-container flex flex-col overflow-hidden relative z-10 shadow-sm shadow-secondary-container/10">
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant/30">
+<button class="flex-1 py-5 text-center border-b-2 border-primary bg-surface-bright/50">
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Sign In</span>
+</button>
+<button class="flex-1 py-5 text-center border-b-2 border-transparent hover:bg-surface-bright/30 transition-colors">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Register</span>
+</button>
+</div>
+<!-- Form Area -->
+<div class="p-6 md:p-8 flex flex-col gap-8">
+<!-- Header -->
+<header class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Please enter your details to access your account.</p>
+</header>
+<!-- Inputs -->
+<form class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-3 relative group">
+<label class="font-label-sm text-label-sm text-on-surface-variant group-focus-within:text-primary transition-colors" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-[20px]">mail</span>
+<input class="w-full pl-11 pr-4 py-3.5 bg-transparent border border-secondary-container rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-on-surface-variant/40" id="email" placeholder="name@domain.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-3 relative group">
+<div class="flex justify-between items-end">
+<label class="font-label-sm text-label-sm text-on-surface-variant group-focus-within:text-primary transition-colors" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-[20px]">lock</span>
+<input class="w-full pl-11 pr-11 py-3.5 bg-transparent border border-secondary-container rounded-DEFAULT font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-on-surface-variant/40" id="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50 hover:text-on-surface transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Action -->
+<button class="w-full mt-2 py-4 bg-primary text-on-primary rounded-DEFAULT font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary-container active:scale-[0.98] transition-all flex justify-center items-center gap-3 group relative overflow-hidden" type="submit">
+<span class="relative z-10">Sign In</span>
+<span class="material-symbols-outlined text-[18px] relative z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<!-- Hover Highlight -->
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</form>
+<!-- Footer -->
+<footer class="text-center pt-2">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Don't have an account yet? 
+                    <a class="text-primary font-label-sm text-label-sm uppercase tracking-widest ml-1 hover:text-primary-container transition-colors underline-offset-4 hover:underline" href="#">Create account</a>
+</p>
+</footer>
+</div>
+</main>
+</body></html>

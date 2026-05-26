@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.title }} — L'ELISIR{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_collection', { id: product.category.id }) }}" class="inline-flex items-center gap-1 text-sm text-muted hover:text-primary mb-8 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        {{ product.category.name }}
+    </a>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+        <div class="relative aspect-square rounded-2xl overflow-hidden bg-blush border border-line">
+            {% if product.isTop %}
+                <span class="absolute top-4 left-4 z-10 inline-flex items-center gap-1 bg-primary text-on-primary text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                    <span class="material-symbols-outlined text-[16px]">star</span>
+                    Top
+                </span>
+            {% endif %}
+            <img
+                src="https://placehold.co/800x800/fce4ec/d97b9a?text={{ product.title|url_encode }}"
+                alt="{{ product.title }}"
+                class="w-full h-full object-cover"
+            />
+        </div>
+
+        <div class="flex flex-col gap-6 lg:py-4">
+            <div>
+                <a href="{{ path('app_collection', { id: product.category.id }) }}" class="text-xs font-semibold uppercase tracking-wider text-primary hover:underline">
+                    {{ product.category.name }}
+                </a>
+                <h1 class="font-display text-4xl lg:text-5xl font-semibold text-ink mt-2">{{ product.title }}</h1>
+                <p class="text-2xl font-bold text-ink mt-4">{{ product.sellPrice|number_format(2, ',', ' ') }} €</p>
+            </div>
+
+            <p class="text-muted leading-relaxed">{{ product.description }}</p>
+
+            <form method="post" action="{{ path('app_add_to_cart', { id: product.id }) }}">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto py-4 px-10 bg-primary text-on-primary text-sm font-semibold uppercase tracking-wider rounded-xl hover:bg-primary-dark transition-colors">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    Ajouter au panier
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

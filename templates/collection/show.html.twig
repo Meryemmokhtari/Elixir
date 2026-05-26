@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ collection.name }} — L'ELISIR{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_collections') }}" class="inline-flex items-center gap-1 text-sm text-muted hover:text-primary mb-6 transition-colors">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Collections
+    </a>
+
+    <header class="mb-8 pb-6 border-b border-line">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-2">Collection</p>
+        <h1 class="font-display text-4xl font-semibold text-ink">{{ collection.name }}</h1>
+        {% if collection.description %}
+            <p class="text-muted mt-2 max-w-xl">{{ collection.description }}</p>
+        {% endif %}
+        <a href="{{ path('app_home', { collection: collection.id }) }}" class="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-primary hover:underline">
+            Voir dans la boutique
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+    </header>
+
+    {% if products is empty %}
+        <p class="text-muted text-center py-12">Aucun produit dans cette collection.</p>
+    {% else %}
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            {% for product in products %}
+                {% include '_product_card.html.twig' with { product: product } %}
+            {% endfor %}
+        </section>
+    {% endif %}
+{% endblock %}

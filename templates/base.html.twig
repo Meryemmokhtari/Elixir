@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}L'ELISIR{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#d97b9a',
+                        'primary-dark': '#c45d82',
+                        'on-primary': '#ffffff',
+                        muted: '#8a7a80',
+                        ink: '#3a2d32',
+                        cream: '#fdf6f8',
+                        blush: '#f8e8ee',
+                        card: '#ffffff',
+                        line: '#f0dde5',
+                    },
+                    fontFamily: {
+                        display: ['"Cormorant Garamond"', 'serif'],
+                        body: ['"DM Sans"', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="bg-cream text-ink antialiased min-h-screen">
+    <div class="lg:flex min-h-screen">
+        {# Mobile top bar #}
+        <div class="lg:hidden sticky top-0 z-50 flex items-center justify-between px-4 h-14 bg-card border-b border-line">
+            <button type="button" id="sidebar-open" class="p-2 -ml-2 text-ink" aria-label="Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <a href="{{ path('app_home') }}" class="font-display text-2xl font-semibold text-primary">L'ELISIR</a>
+            <a href="{{ path('app_cart') }}" class="p-2 text-primary" aria-label="Panier">
+                <span class="material-symbols-outlined">shopping_bag</span>
+            </a>
+        </div>
+
+        {# Overlay #}
+        <div id="sidebar-overlay" class="fixed inset-0 bg-ink/30 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+        {# Sidebar #}
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-full w-64 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-card border-r border-line flex flex-col">
+            <div class="p-6 border-b border-line hidden lg:block">
+                <a href="{{ path('app_home') }}" class="block">
+                    <span class="font-display text-3xl font-semibold text-primary leading-none">L'ELISIR</span>
+                    <span class="block text-xs text-muted mt-1 tracking-wide">Beauté & soins</span>
+                </a>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                <a href="{{ path('app_home') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.attributes.get('_route') == 'app_home' and not app.request.query.get('top') ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                    <span class="material-symbols-outlined text-[22px]">storefront</span>
+                    Boutique
+                </a>
+                <a href="{{ path('app_home', { top: 1 }) }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.query.get('top') ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                    <span class="material-symbols-outlined text-[22px]">star</span>
+                    Top
+                </a>
+                <a href="{{ path('app_collections') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.attributes.get('_route') starts with 'app_collection' ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                    <span class="material-symbols-outlined text-[22px]">category</span>
+                    Collections
+                </a>
+                <a href="{{ path('app_cart') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.attributes.get('_route') == 'app_cart' ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                    <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+                    Panier
+                </a>
+
+                <div class="my-3 border-t border-line"></div>
+
+                {% if app.user %}
+                    <p class="px-4 py-2 text-xs text-muted">Bonjour, <span class="font-semibold text-ink">{{ app.user.firstName }}</span></p>
+                    <a href="{{ path('app_profile') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.attributes.get('_route') == 'app_profile' ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                        <span class="material-symbols-outlined text-[22px]">person</span>
+                        Mon compte
+                    </a>
+                    <a href="{{ path('app_logout') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-muted hover:bg-cream hover:text-ink transition-colors">
+                        <span class="material-symbols-outlined text-[22px]">logout</span>
+                        Déconnexion
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.attributes.get('_route') == 'app_login' ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                        <span class="material-symbols-outlined text-[22px]">login</span>
+                        Connexion
+                    </a>
+                    <a href="{{ path('app_register') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors {{ app.request.attributes.get('_route') == 'app_register' ? 'bg-blush text-primary' : 'text-muted hover:bg-cream hover:text-ink' }}">
+                        <span class="material-symbols-outlined text-[22px]">person_add</span>
+                        Inscription
+                    </a>
+                {% endif %}
+            </nav>
+        </aside>
+
+        {# Main content #}
+        <div class="flex-1 min-w-0 flex flex-col lg:min-h-screen">
+            <main class="flex-1 px-4 sm:px-8 py-6 lg:py-10 max-w-6xl w-full mx-auto">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="mb-6 rounded-xl px-4 py-3 text-sm {% if label == 'success' %}bg-blush text-primary{% else %}bg-card border border-line text-ink{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const openBtn = document.getElementById('sidebar-open');
+        const closeSidebar = () => {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        };
+        const openSidebar = () => {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        };
+        openBtn?.addEventListener('click', openSidebar);
+        overlay?.addEventListener('click', closeSidebar);
+        document.querySelectorAll('.sidebar-link').forEach((el) => el.addEventListener('click', () => {
+            if (window.innerWidth < 1024) closeSidebar();
+        }));
+    </script>
+    {% block javascripts %}{% endblock %}
+    {% block importmap %}{{ importmap('app') }}{% endblock %}
+</body>
+</html>

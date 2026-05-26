@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pinkish - Browse Categories</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Manrope:wght@200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#ffb2bd",
+                        "on-tertiary-fixed-variant": "#6b3741",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eeeeee",
+                        "tertiary": "#864e58",
+                        "inverse-on-surface": "#f1f1f1",
+                        "primary-container": "#d43d63",
+                        "on-tertiary-container": "#130003",
+                        "inverse-surface": "#2f3131",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "outline": "#8c7073",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary-fixed": "#360d17",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#4f4446",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-variant": "#e2e2e2",
+                        "primary-fixed-dim": "#ffb2bd",
+                        "secondary-fixed-dim": "#d2c3c5",
+                        "on-secondary-container": "#6e6163",
+                        "surface": "#f9f9f9",
+                        "secondary-container": "#efdee0",
+                        "on-primary-fixed": "#400013",
+                        "secondary-fixed": "#efdee0",
+                        "on-surface-variant": "#594144",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#b3224c",
+                        "on-secondary-fixed": "#22191b",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#ffffff",
+                        "secondary": "#675b5d",
+                        "tertiary-fixed": "#ffd9de",
+                        "background": "#f9f9f9",
+                        "primary": "#b2224c",
+                        "outline-variant": "#e0bec2",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#a26670",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed": "#ffd9dd",
+                        "on-background": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#900036",
+                        "tertiary-fixed-dim": "#fbb3bf",
+                        "surface-dim": "#dadada"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "display-lg": ["Manrope", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-sm": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Manrope", "sans-serif"],
+                        "headline-lg": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md text-body-md pb-24 md:pb-0">
+<!-- TopAppBar (Web & Mobile Hybrid) -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-semibold tracking-tight text-primary">L'ELISIR</h1>
+</div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-label-sm font-label-sm uppercase tracking-widest text-secondary hover:text-primary-container transition-colors" href="#">Home</a>
+<a class="text-label-sm font-label-sm uppercase tracking-widest text-primary font-bold border-b border-primary" href="#">Curated</a>
+<a class="text-label-sm font-label-sm uppercase tracking-widest text-secondary hover:text-primary-container transition-colors" href="#">Bags</a>
+<a class="text-label-sm font-label-sm uppercase tracking-widest text-secondary hover:text-primary-container transition-colors" href="#">Account</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="flex-grow max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-8 md:py-12 flex flex-col gap-8">
+<header class="flex flex-col gap-2">
+<h2 class="text-display-lg font-display-lg text-primary">Browse Categories</h2>
+<p class="text-body-lg font-body-lg text-secondary">Explore our curated collections by category.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Category Card 1 -->
+<article class="bg-surface-container-lowest rounded overflow-hidden border border-secondary-container hover:shadow-[0_10px_30px_-10px_rgba(178,34,76,0.1)] transition-all duration-300 group flex flex-col cursor-pointer">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img alt="IT &amp; Computers category image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist workspace featuring modern computer hardware. The scene includes a sleek laptop, a mechanical keyboard, and a mouse on a pristine white desk. Soft, high-key lighting illuminates the setup, emphasizing clean lines and a monochromatic aesthetic with subtle pink accents. The mood is highly organized, technological, and sophisticated, perfectly matching a high-end light-mode UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBEJy7eufkMUlejCY0tpci6xflrD9rhixyGdG8AEW3FK-xgewz8kcLvMfXSepJSasx6yG5nlQ3pejtq_RhnHIF5fnz-eoKVv6NXZkPifKMqT8uDnBA3xjqnEuuXM7GKlnCF72tLYzJGmkHEYS2NVEBkDfSV7vxLlt9gPh8OQJtGpUteJemV-rIEoZkXuxU8OWBAgKOmZdNc1gNDhhR2h-C6M919W0nBi_Zgw9MyUHFjV608oOLvmbi78nvaMbcNLMs3Efh3N0FMdyr"/>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-grow justify-between">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">IT &amp; Computers</h3>
+<p class="text-label-sm font-label-sm text-secondary">2 products</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-label-sm font-label-sm uppercase tracking-widest mt-4">
+<span>VIEW PRODUCTS</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</article>
+<!-- Category Card 2 -->
+<article class="bg-surface-container-lowest rounded overflow-hidden border border-secondary-container hover:shadow-[0_10px_30px_-10px_rgba(178,34,76,0.1)] transition-all duration-300 group flex flex-col cursor-pointer">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img alt="Home Appliances category image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A beautifully styled, modern minimalist kitchen interior. White countertops and soft pastel pink cabinetry create a calm, serene atmosphere. Premium, sleek home appliances like a minimalist espresso machine and a toaster sit on the counter. The lighting is natural and soft, casting gentle shadows and enhancing the premium, airy, light-mode aesthetic of the space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC04hCSpiiqW43hHO0-V_b8sv0ZbZhI9KkU12WUkzky5B3VUZCQLOKnJuPvEaY8vciaKh27iWd2cEifbANMhSdHvxAmKxxO_EJxfcUS9JOGcjjKVyuS58u3-xVA1ani8VAh5N5Hue8c3L4fxqutj_BzDU2YAuJVkI7iL1mpsyewbRdEVyb5HGY9ThEangPGsxfpy0t3T-WPjs6yo7NH40bOgnXtK_Bp_wsxkQPhW4Vcl-Oi6qVa5I9DPaLmDsK_7C1o4pozbEC6_rYU"/>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-grow justify-between">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Home Appliances</h3>
+<p class="text-label-sm font-label-sm text-secondary">2 products</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-label-sm font-label-sm uppercase tracking-widest mt-4">
+<span>VIEW PRODUCTS</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</article>
+<!-- Category Card 3 -->
+<article class="bg-surface-container-lowest rounded overflow-hidden border border-secondary-container hover:shadow-[0_10px_30px_-10px_rgba(178,34,76,0.1)] transition-all duration-300 group flex flex-col cursor-pointer">
+<div class="aspect-video relative overflow-hidden bg-surface-container">
+<img alt="Audio &amp; Hi-Fi category image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-end over-ear headphones resting elegantly on a minimalist white pedestal. The headphones feature brushed metal details and soft leather cups. The background is a clean, off-white seamless sweep. Soft, diffused lighting highlights the premium materials and textures. The overall composition is editorial, sophisticated, and perfectly aligned with a luxury, light-mode UI palette featuring subtle warm undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbNKBVO6005LcrzPYsbIpvk9SzcZH3gu1syY8JAqaFC5iBNnzohGA1RUtMFEbmSRfKaEx2YvxyZGNeMOuT7TJByqscHZLV05RhakmVIgIg1xHs6q3FLEzBd1slwCCsdCtvhWgweUhZfYJjje_mG05IH6mW8n4ufEpaIfn61fHLcd7GzLHDatq0iwA2qin8vl3wWDwYj7ivYDSqd2xpHp-eptp7NoF6PVuGiK3RHojXmwQi0h6hSYJYG-RShdnchmKgZGnWCL7fPGt1"/>
+</div>
+<div class="p-6 flex flex-col gap-4 flex-grow justify-between">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Audio &amp; Hi-Fi</h3>
+<p class="text-label-sm font-label-sm text-secondary">2 products</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold text-label-sm font-label-sm uppercase tracking-widest mt-4">
+<span>VIEW PRODUCTS</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface-container-lowest border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-full px-4 py-1 scale-90 duration-150" href="#">
+<span class="material-symbols-outlined fill-icon">auto_awesome</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest mt-1">Curated</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest mt-1">Bags</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest mt-1">Account</span>
+</a>
+</nav>
+</body></html>

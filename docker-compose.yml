@@ -1,0 +1,58 @@
+services:
+    webserver:
+        build:
+            context: ./infra/
+            args:
+                BUILD_ARGUMENT_ENV: dev
+            dockerfile: ./nginx/Dockerfile
+        restart: always
+        ports:
+            - "80:80"
+            - "443:443"
+        volumes:
+            - .:/var/www/html:ro,cached
+            - ./var/log/nginx:/var/log/nginx
+            - ./infra/nginx/conf.d:/etc/nginx/conf.d
+        depends_on:
+            - app
+        networks:
+            - elisir_network
+
+    app:
+        container_name: elisir-php-fpm
+        build:
+            context: ./infra/
+            dockerfile: ./php/Dockerfile
+        volumes:
+            - .:/var/www/html:cached
+            - ./infra/php/php-fpm.d/www.conf:/usr/local/etc/php-fpm.d/www.conf
+            - ./infra/php/config/php.ini:/usr/local/etc/php/php.ini
+            - ./infra/php/xdebug/xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini
+        depends_on:
+            - database
+        networks:
+            - elisir_network
+        expose:
+            - "9000"
+            - "9003"
+
+    database:
+        image: mysql:8.0
+        platform: linux/x86_64
+        command: --innodb-use-native-aio=${INNODB_USE_NATIVE_AIO:-1} --sql_mode=${SQL_MODE:-"ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"}
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: elisir_db
+        ports:
+            - "33060:3306"
+        volumes:
+            - elisir_mysql_data:/var/lib/mysql:delegated
+        networks:
+            - elisir_network
+
+volumes:
+    elisir_mysql_data:
+
+networks:
+    elisir_network:
+        name: elisir_network

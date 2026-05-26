@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte — L'ELISIR{% endblock %}
+
+{% block body %}
+    <header class="mb-10 flex flex-col sm:flex-row sm:items-center gap-6">
+        <div class="w-20 h-20 rounded-2xl bg-blush border border-line flex items-center justify-center">
+            <span class="material-symbols-outlined text-4xl text-primary">face_3</span>
+        </div>
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-1">Compte</p>
+            <h1 class="font-display text-4xl font-semibold text-ink">{{ app.user.firstName }}</h1>
+            <p class="text-muted mt-1">{{ app.user.email }}</p>
+        </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-2xl">
+        <div class="bg-card rounded-2xl border border-line p-6">
+            <p class="text-3xl font-bold text-ink">0</p>
+            <p class="text-sm text-muted mt-1">Commandes</p>
+        </div>
+        <div class="bg-card rounded-2xl border border-line p-6">
+            <p class="text-lg font-semibold text-primary flex items-center gap-2">
+                Active
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            </p>
+            <p class="text-sm text-muted mt-1">Statut du compte</p>
+        </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+        <a href="{{ path('app_home') }}" class="px-5 py-2.5 bg-blush text-primary text-sm font-semibold rounded-xl hover:bg-primary hover:text-on-primary transition-colors">
+            Boutique
+        </a>
+        <a href="{{ path('app_logout') }}" class="px-5 py-2.5 border border-line text-muted text-sm font-semibold rounded-xl hover:border-primary hover:text-primary transition-colors">
+            Déconnexion
+        </a>
+    </div>
+
+    <section class="mt-12">
+        <h2 class="font-display text-2xl font-semibold text-ink mb-4">Commandes récentes</h2>
+        <div class="bg-card rounded-2xl border border-line p-10 text-center">
+            <span class="material-symbols-outlined text-4xl text-muted mb-3">inbox</span>
+            <p class="text-muted text-sm">Aucune commande pour le moment.</p>
+        </div>
+    </section>
+{% endblock %}

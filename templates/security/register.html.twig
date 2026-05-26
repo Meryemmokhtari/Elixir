@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription — L'ELISIR{% endblock %}
+
+{% block body %}
+    <div class="max-w-md">
+        <header class="mb-8">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-2">Compte</p>
+            <h1 class="font-display text-4xl font-semibold text-ink">Inscription</h1>
+            <p class="text-muted mt-2 text-sm">Créez un compte pour le profil et le suivi — parcourez le catalogue librement.</p>
+        </header>
+
+        <div class="bg-card rounded-2xl border border-line p-6 md:p-8">
+            {{ form_start(registrationForm, { attr: { class: 'space-y-4' } }) }}
+                {{ form_row(registrationForm.email, {
+                    row_attr: { class: 'space-y-2' },
+                    label_attr: { class: 'block text-xs font-semibold uppercase tracking-wider text-muted' },
+                    attr: { class: 'w-full px-4 py-3 rounded-xl border border-line bg-cream text-ink focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary' },
+                }) }}
+                {{ form_row(registrationForm.firstName, {
+                    row_attr: { class: 'space-y-2' },
+                    label_attr: { class: 'block text-xs font-semibold uppercase tracking-wider text-muted' },
+                    attr: { class: 'w-full px-4 py-3 rounded-xl border border-line bg-cream text-ink focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary' },
+                }) }}
+                {{ form_row(registrationForm.plainPassword.first, {
+                    row_attr: { class: 'space-y-2' },
+                    label_attr: { class: 'block text-xs font-semibold uppercase tracking-wider text-muted' },
+                    attr: { class: 'w-full px-4 py-3 rounded-xl border border-line bg-cream text-ink focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary' },
+                }) }}
+                {{ form_row(registrationForm.plainPassword.second, {
+                    row_attr: { class: 'space-y-2' },
+                    label_attr: { class: 'block text-xs font-semibold uppercase tracking-wider text-muted' },
+                    attr: { class: 'w-full px-4 py-3 rounded-xl border border-line bg-cream text-ink focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary' },
+                }) }}
+                <button type="submit" class="w-full py-3.5 bg-primary text-on-primary text-sm font-semibold rounded-xl hover:bg-primary-dark transition-colors mt-2">
+                    Créer mon compte
+                </button>
+            {{ form_end(registrationForm) }}
+
+            <p class="text-center text-sm text-muted mt-6">
+                Déjà inscrite ?
+                <a href="{{ path('app_login') }}" class="text-primary font-semibold hover:underline">Se connecter</a>
+            </p>
+        </div>
+
+        <a href="{{ path('app_home') }}" class="inline-flex items-center gap-2 mt-6 text-sm text-muted hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Retour à la boutique
+        </a>
+    </div>
+{% endblock %}

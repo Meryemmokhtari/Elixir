@@ -1,0 +1,33 @@
+<article class="group bg-card rounded-2xl border border-line overflow-hidden flex flex-col hover:shadow-lg hover:shadow-primary/5 transition-all">
+    <a href="{{ path('app_product_details', { id: product.id }) }}" class="relative aspect-[4/5] overflow-hidden bg-blush block">
+        {% if product.isTop %}
+            <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1 bg-primary text-on-primary text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                <span class="material-symbols-outlined text-[14px]">star</span>
+                Top
+            </span>
+        {% endif %}
+        <img
+            src="https://placehold.co/600x750/fce4ec/d97b9a?text={{ product.title|url_encode }}"
+            alt="{{ product.title }}"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+    </a>
+    <div class="p-4 flex flex-col flex-grow gap-3">
+        <div class="flex justify-between items-start gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-primary">{{ product.category.name }}</span>
+            <span class="text-sm font-bold text-ink whitespace-nowrap">{{ product.sellPrice|number_format(2, ',', ' ') }} €</span>
+        </div>
+        <div>
+            <h3 class="font-display text-xl font-semibold text-ink leading-tight">
+                <a href="{{ path('app_product_details', { id: product.id }) }}" class="hover:text-primary transition-colors">{{ product.title }}</a>
+            </h3>
+            <p class="text-sm text-muted line-clamp-2 mt-1">{{ product.description }}</p>
+        </div>
+        <form method="post" action="{{ path('app_add_to_cart', { id: product.id }) }}" class="mt-auto">
+            <button type="submit" class="w-full py-2.5 bg-ink text-on-primary text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-primary transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Ajouter
+            </button>
+        </form>
+    </div>
+</article>

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Boutique — L'ELISIR{% endblock %}
+
+{% block body %}
+    <header class="mb-6 lg:mb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-2">Cosmétiques</p>
+        <h1 class="font-display text-4xl lg:text-5xl font-semibold text-ink leading-tight">
+            {% if topOnly %}
+                Nos coups de cœur
+            {% else %}
+                La boutique
+            {% endif %}
+        </h1>
+        <p class="text-muted mt-2 max-w-lg text-sm">
+            Parcourez librement — connexion optionnelle, uniquement pour le compte.
+        </p>
+    </header>
+
+    <form method="get" action="{{ path('app_home') }}" class="mb-8 flex flex-col sm:flex-row sm:items-end gap-4 max-w-md">
+        {% if topOnly %}
+            <input type="hidden" name="top" value="1">
+        {% endif %}
+        <div class="flex-1 w-full">
+            <label for="collection-filter" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Collection</label>
+            <div class="relative">
+                <select
+                    id="collection-filter"
+                    name="collection"
+                    onchange="this.form.submit()"
+                    class="w-full appearance-none px-4 py-3 pr-10 rounded-xl border border-line bg-card text-ink text-sm font-medium focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer"
+                >
+                    <option value="" {{ not activeCollection ? 'selected' : '' }}>Toutes les collections</option>
+                    {% for collection in collections %}
+                        <option value="{{ collection.id }}" {{ activeCollection == collection.id ? 'selected' : '' }}>
+                            {{ collection.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-muted">
+                    <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+            </div>
+        </div>
+        {% if activeCollection or topOnly %}
+            <a href="{{ path('app_home') }}" class="text-sm font-semibold text-primary hover:underline sm:pb-3">
+                Réinitialiser
+            </a>
+        {% endif %}
+    </form>
+
+    {% if products is empty %}
+        <div class="text-center py-16 bg-card rounded-2xl border border-line">
+            <span class="material-symbols-outlined text-5xl text-muted mb-4">inventory_2</span>
+            <p class="text-muted">Aucun produit pour ce filtre.</p>
+            <a href="{{ path('app_home') }}" class="inline-block mt-4 text-sm font-semibold text-primary hover:underline">Voir toute la boutique</a>
+        </div>
+    {% else %}
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+            {% for product in products %}
+                {% include '_product_card.html.twig' with { product: product } %}
+            {% endfor %}
+        </section>
+    {% endif %}
+{% endblock %}
